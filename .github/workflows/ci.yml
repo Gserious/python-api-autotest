@@ -1,0 +1,41 @@
+name: API AutoTest CI
+
+# 触发时机：push 代码 或 提 Pull Request 时自动跑
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest        # GitHub 提供的免费 Linux 机器
+
+    steps:
+      # 1. 拉取仓库代码（相当于你自己 git clone）
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. 安装 Python（版本与你本地一致，保证环境可复现）
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # 3. 安装依赖（面试口径：环境一致性靠 requirements.txt 保证）
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. 执行全部自动化用例（公网接口，CI 机器可访问）
+      - name: Run tests
+        run: pytest lesson01 lesson02 lesson03 lesson04 -v --alluredir=./allure-results --clean-alluredir
+
+      # 5. 上传测试报告数据作为构建产物（可在 Actions 页面下载）
+      - name: Upload Allure results
+        if: always()               # 即使用例失败也上传，方便排查失败原因
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results/
