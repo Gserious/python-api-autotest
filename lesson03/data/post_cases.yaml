@@ -1,0 +1,29 @@
+# ============================================================
+# 数据层：测试数据与代码分离（相当于 JMeter 的 CSV 参数集 / 平台的用例表）
+# 加一条用例只改这里，用例代码一行不用动
+# YAML 读法：- 开头是一行数据，缩进的 key: value 是这一行的各列
+# ============================================================
+
+# 帖子查询用例：正常 + 边界 + 异常
+post_cases:
+  - case_name: 正常-帖子1
+    post_id: 1
+    expected_status: 200
+  - case_name: 正常-帖子2
+    post_id: 2
+    expected_status: 200
+  - case_name: 边界-第50条
+    post_id: 50
+    expected_status: 200
+  - case_name: 异常-不存在的帖子
+    post_id: 99999
+    expected_status: 404
+
+# 用户详情用例
+user_cases:
+  - case_name: 用户1
+    user_id: 1
+  - case_name: 用户2
+    user_id: 2
+  - case_name: 用户3
+    user_id: 3
